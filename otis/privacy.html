@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy - Otis</title>
+<meta name="description" content="How Otis handles your data. Otis runs on your own computer and has no server.">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{-webkit-font-smoothing:antialiased;} h2{margin-top:2.5rem;}</style>
+</head>
+<body class="bg-[#09090b] text-[#f2f0ea] font-sans">
+
+<header class="border-b border-white/10">
+  <div class="max-w-3xl mx-auto px-6 py-5 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#e9b872]"></span>
+      <span class="text-lg font-semibold tracking-tight">Otis</span>
+    </a>
+    <nav class="text-sm text-white/50 flex gap-5">
+      <a href="index.html" class="hover:text-white/80">Home</a>
+      <a href="terms.html" class="hover:text-white/80">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-6 py-16">
+
+  <h1 class="text-3xl font-bold tracking-tight">Privacy Policy</h1>
+  <p class="text-sm text-white/40 mt-3">Effective 8 December 2026 &middot; applies to the Otis desktop application for Windows</p>
+
+  <div class="mt-10 space-y-4 text-white/65 leading-relaxed">
+
+    <h2 class="text-xl font-semibold text-white">The short version</h2>
+    <p>
+      Otis is a desktop program that runs on your computer. There is no Otis server,
+      no Otis account and no developer-side database. Nothing you say, read, write or
+      store inside Otis is sent to the author of this software. All of your data stays
+      on your machine except for the specific requests described below, which you
+      trigger yourself.
+    </p>
+
+    <h2 class="text-xl font-semibold text-white">What is stored on your computer</h2>
+    <p>Otis writes to a single folder under your Windows user profile:</p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li><strong>Settings</strong> - your chosen voice, model, and preferences, in plain JSON.</li>
+      <li><strong>Conversation history</strong> - the messages in your chat pane, so a restart does not lose them.</li>
+      <li><strong>Credentials</strong> - your Google OAuth token and any provider API keys, encrypted with Windows Data Protection API (DPAPI), scoped to your Windows user account.</li>
+    </ul>
+    <p>
+      The encryption key is derived by Windows and tied to your user account. Another
+      Windows user on the same machine cannot read those files, and neither can anyone
+      who copies the folder to a different computer.
+    </p>
+
+    <h2 class="text-xl font-semibold text-white">Google user data</h2>
+    <p>
+      Otis accesses Google data only after you press <strong>Connect</strong> and approve
+      the request on Google's own consent screen. Your password is entered into Google,
+      never into Otis.
+    </p>
+    <p>With your approval, Otis may access:</p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li><strong>Google Calendar</strong> - event titles, times, locations and descriptions on calendars you can already see; it may create new events.</li>
+      <li><strong>Gmail</strong> - message headers and bodies, to summarise or read a message you ask about; it may send a message you dictate.</li>
+      <li><strong>Google Docs</strong> - it may create a new document containing text you provide.</li>
+    </ul>
+    <p>
+      This data is requested from Google at the moment you ask a question, is held in
+      memory only as long as needed to answer, and is not stored on any server. Some of
+      it becomes part of your local conversation history so you can scroll back.
+    </p>
+    <p>
+      <strong>Otis's use and transfer of information received from Google APIs adheres to
+      the <a class="text-[#e9b872] underline decoration-white/20"
+      href="https://developers.google.com/terms/api-services-user-data-policy"
+      target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the
+      Limited Use requirements.</strong>
+    </p>
+    <p>In plain terms, Google data is used only to carry out the request you made. It is not:</p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>sold, rented or transferred to anyone;</li>
+      <li>used for advertising, profiling or credit assessment;</li>
+      <li>used to train any model;</li>
+      <li>read by the author of this software, who has no means to reach it;</li>
+      <li>transferred to any third party except as needed to answer you, described next.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold text-white">Third parties your requests pass through</h2>
+    <p>
+      Otis is not a model provider. To hold a conversation it sends your request to the
+      provider configured in its settings screen - for example a language model endpoint
+      and a speech-to-text endpoint. Those providers receive the text of your question,
+      and, only when your question requires it, the relevant excerpt of Google data needed
+      to answer.
+    </p>
+    <p>
+      Which providers are used is visible in the settings screen at all times, and is
+      under your control. If you point Otis at a model running locally on your own machine,
+      nothing leaves your computer at all.
+    </p>
+    <p>Google's own APIs obviously receive the requests that concern Google data.</p>
+
+    <h2 class="text-xl font-semibold text-white">What is never collected</h2>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>No analytics, telemetry, crash reporting or usage statistics</li>
+      <li>No advertising identifiers</li>
+      <li>No location data</li>
+      <li>No microphone audio is retained - it is transcribed and discarded</li>
+      <li>No contact list, no browsing history, no files outside what you name</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold text-white">Deleting your data</h2>
+    <p>Everything is local, so deleting it is entirely in your hands:</p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>Delete the <code class="text-[#e9b872]">Otis</code> folder under <code class="text-white/80">%LOCALAPPDATA%</code> to remove settings, history and credentials.</li>
+      <li>Press <strong>Disconnect</strong> in the Google settings pane to remove the stored token.</li>
+      <li>Revoke Otis from <a class="text-[#e9b872] underline decoration-white/20" href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">your Google account permissions</a> to end any future access.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold text-white">Children</h2>
+    <p>Otis is a general-purpose desktop tool and is not directed at children under 13.</p>
+
+    <h2 class="text-xl font-semibold text-white">Changes</h2>
+    <p>
+      If this policy changes, the date at the top changes with it. Because there is no
+      account system, there is no mailing list to notify - the current version is always
+      the one at this address.
+    </p>
+
+    <h2 class="text-xl font-semibold text-white">Contact</h2>
+    <p>
+      Questions about this policy:
+      <a class="text-[#e9b872]" href="mailto:supboiii552@gmail.com">supboiii552@gmail.com</a>
+    </p>
+
+  </div>
+
+</main>
+
+<footer class="border-t border-white/10 mt-10">
+  <div class="max-w-3xl mx-auto px-6 py-10 text-sm text-white/40 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+    <p>Otis is a personal desktop project, not a commercial service.</p>
+    <nav class="flex gap-5">
+      <a href="index.html" class="hover:text-white/70">Home</a>
+      <a href="terms.html" class="hover:text-white/70">Terms</a>
+      <a href="mailto:supboiii552@gmail.com" class="hover:text-white/70">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

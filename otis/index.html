@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Otis - a desktop assistant for Windows</title>
+<meta name="description" content="Otis is a lightweight Windows desktop assistant that listens when you hold a key, answers out loud, and can work with your own Google Calendar, Gmail and Docs at your request.">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+  .card { transition: border-color .2s ease, transform .2s ease; }
+  .card:hover { transform: translateY(-2px); }
+  .rule { background: linear-gradient(90deg, #e9b872, transparent); }
+</style>
+</head>
+<body class="bg-[#09090b] text-[#f2f0ea] font-sans">
+
+<header class="border-b border-white/10">
+  <div class="max-w-3xl mx-auto px-6 py-5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#e9b872]"></span>
+      <span class="text-lg font-semibold tracking-tight">Otis</span>
+    </div>
+    <nav class="text-sm text-white/50 flex gap-5">
+      <a href="#what" class="hover:text-white/80">What it does</a>
+      <a href="#google" class="hover:text-white/80">Google access</a>
+      <a href="privacy.html" class="hover:text-white/80">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-6">
+
+  <section class="py-20">
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
+      A small desktop assistant<br>that stays out of the way.
+    </h1>
+    <div class="rule h-px w-40 my-7"></div>
+    <p class="text-lg text-white/60 leading-relaxed max-w-2xl">
+      Otis is a Windows application. It sits as a thin bar at the edge of your screen.
+      Hold a key, speak, and it answers out loud. It can also read your calendar,
+      summarise mail, send a message you dictate, and create documents - but only
+      for the Google account you connect yourself, and only when you ask.
+    </p>
+    <p class="mt-6 text-white/40 text-sm">
+      Desktop application for Windows 10 and 11. Single executable. No account on our servers,
+      because there are no servers.
+    </p>
+  </section>
+
+  <section id="what" class="py-14 border-t border-white/10">
+    <h2 class="text-2xl font-semibold mb-8">What it does</h2>
+    <div class="grid sm:grid-cols-2 gap-5">
+
+      <div class="card bg-white/[0.03] border border-white/10 rounded-xl p-5">
+        <h3 class="font-medium mb-2">Voice conversations</h3>
+        <p class="text-sm text-white/50 leading-relaxed">
+          Push to talk, get a spoken answer. Speech recognition and voice synthesis
+          run over encrypted connections to the model providers you configure.
+        </p>
+      </div>
+
+      <div class="card bg-white/[0.03] border border-white/10 rounded-xl p-5">
+        <h3 class="font-medium mb-2">Calendar</h3>
+        <p class="text-sm text-white/50 leading-relaxed">
+          Ask what is on your schedule and get a straight answer. Add an event by
+          describing it. Otis can read and write events on calendars you own.
+        </p>
+      </div>
+
+      <div class="card bg-white/[0.03] border border-white/10 rounded-xl p-5">
+        <h3 class="font-medium mb-2">Mail</h3>
+        <p class="text-sm text-white/50 leading-relaxed">
+          Summarise recent mail, read a specific message, or send one you dictate.
+          Otis cannot delete mail, and cannot modify labels.
+        </p>
+      </div>
+
+      <div class="card bg-white/[0.03] border border-white/10 rounded-xl p-5">
+        <h3 class="font-medium mb-2">Documents</h3>
+        <p class="text-sm text-white/50 leading-relaxed">
+          Create a new Google Doc from something you said. Otis cannot edit
+          documents that already exist, and cannot delete any document.
+        </p>
+      </div>
+
+      <div class="card bg-white/[0.03] border border-white/10 rounded-xl p-5">
+        <h3 class="font-medium mb-2">Daily brief</h3>
+        <p class="text-sm text-white/50 leading-relaxed">
+          One push, one summary: what is on today, what came in, what needs you.
+        </p>
+      </div>
+
+      <div class="card bg-white/[0.03] border border-white/10 rounded-xl p-5">
+        <h3 class="font-medium mb-2">System facts</h3>
+        <p class="text-sm text-white/50 leading-relaxed">
+          Battery, disk, memory, network - asked and answered locally, with no
+          connection to anything.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="google" class="py-14 border-t border-white/10">
+    <h2 class="text-2xl font-semibold mb-4">How Google access works</h2>
+    <p class="text-white/60 leading-relaxed">
+      Otis has no backend. When you press <span class="text-white/80">Connect</span>,
+      it opens Google's own consent page in your browser. You sign in to Google
+      directly - Otis never sees your password.
+    </p>
+    <p class="text-white/60 leading-relaxed mt-4">
+      Google then redirects back to a listener that Otis opened on
+      <code class="text-[#e9b872] text-sm">127.0.0.1</code> - your own machine, not a
+      remote server. The authorisation code is exchanged locally and the resulting
+      token is encrypted on your disk by Windows.
+    </p>
+    <p class="text-white/60 leading-relaxed mt-4">
+      You can revoke access at any time from
+      <a class="text-[#e9b872] underline decoration-white/20 hover:decoration-[#e9b872]"
+         href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">
+        your Google account permissions</a>,
+      or by pressing Disconnect inside Otis. Revoking stops it immediately.
+    </p>
+
+    <div class="mt-8 bg-white/[0.03] border border-white/10 rounded-xl p-5">
+      <h3 class="font-medium mb-3">The four permissions Otis requests</h3>
+      <ul class="text-sm text-white/50 space-y-2">
+        <li><code class="text-white/70">calendar.events</code> - read and create events</li>
+        <li><code class="text-white/70">gmail.readonly</code> - read your messages</li>
+        <li><code class="text-white/70">gmail.send</code> - send a message you compose</li>
+        <li><code class="text-white/70">documents</code> - create documents</li>
+      </ul>
+      <p class="text-sm text-white/40 mt-4 leading-relaxed">
+        Nothing broader is requested. Otis does not ask for full mailbox control,
+        does not ask to delete anything, and does not ask for Drive file management.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14 border-t border-white/10">
+    <h2 class="text-2xl font-semibold mb-4">Where your data goes</h2>
+    <p class="text-white/60 leading-relaxed">
+      There is no Otis server and no Otis account. Nothing you say, read or write is
+      collected by the developer of this application.
+    </p>
+    <p class="text-white/60 leading-relaxed mt-4">
+      To answer you, your words are sent to the language and speech provider you
+      configure inside the app - this is disclosed in the settings screen before you
+      type a key. Google data is sent only to Google's own APIs. Your OAuth token and
+      provider keys are encrypted with Windows DPAPI and stored on your machine.
+    </p>
+    <p class="mt-6">
+      <a href="privacy.html"
+         class="inline-flex items-center gap-2 text-[#e9b872] hover:gap-3 transition-all">
+        Read the full privacy policy
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </p>
+  </section>
+
+  <section class="py-14 border-t border-white/10">
+    <h2 class="text-2xl font-semibold mb-4">Requirements</h2>
+    <ul class="text-white/60 space-y-2 text-sm">
+      <li>Windows 10 or 11, 64-bit</li>
+      <li>No installation beyond running the executable</li>
+      <li>A Google account, if you want the calendar, mail and docs features</li>
+      <li>An internet connection for voice and conversation</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="border-t border-white/10 mt-10">
+  <div class="max-w-3xl mx-auto px-6 py-10 text-sm text-white/40 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+    <p>Otis is a personal desktop project, not a commercial service.</p>
+    <nav class="flex gap-5">
+      <a href="privacy.html" class="hover:text-white/70">Privacy</a>
+      <a href="terms.html" class="hover:text-white/70">Terms</a>
+      <a href="mailto:supboiii552@gmail.com" class="hover:text-white/70">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
